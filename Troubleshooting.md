@@ -26,3 +26,37 @@ This happens when the docker image hasn't been downloaded yet.
 docker pull container:tag
 ```
 Then run `dfimage`
+
+## TypeError: argument of type 'NoneType' is not iterable
+
+```shell
+docker pull factoriotools/factorio
+dfimage factoriotools/factorio
+```
+or 
+```shell
+docker pull ghcr.io/laniksj/dfimage
+dfimage ghcr.io/laniksj/dfimage
+```
+Error:
+```python
+Traceback (most recent call last):
+  File "/root/entrypoint.py", line 57, in
+    main = MainObj()
+  File "/root/entrypoint.py", line 16, in init
+    self._get_image(argv[-1])
+  File "/root/entrypoint.py", line 29, in _get_image
+    if repo_tag in i['RepoTags']:
+TypeError: argument of type 'NoneType' is not iterable
+```
+Explanation:
+The image tag isn't being passed run `dfimage` with `container:tag` parameter.
+```shell
+docker pull factoriotools/factorio
+dfimage factoriotools/factorio:latest
+```
+or 
+```shell
+docker pull ghcr.io/laniksj/dfimage
+dfimage ghcr.io/laniksj/dfimage:latest
+```
