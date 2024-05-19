@@ -34,6 +34,13 @@ podman run -v /run/user/$(id -ur)/podman/podman.sock:/var/run/docker.sock ghcr.i
 
 ```python
 Traceback (most recent call last):
-  File "/app/entrypoint.py", line 126, 
+  File "/app/entrypoint.py", line 126, in <module>
+    __main__ = MainObj()
+               ^^^^^^^^^
+  File "/app/entrypoint.py", line 23, in __init__
+    self._get_layers_with_images()
+  File "/app/entrypoint.py", line 69, in _get_layers_with_images
+    self.layers_with_images[last_layer_id] = i["RepoTags"][0]
+                                             ~~~~~~~~~~~~~^^^
+TypeError: 'NoneType' object is not subscriptable
 ```
-
