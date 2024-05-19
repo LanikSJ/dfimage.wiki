@@ -20,6 +20,7 @@ Traceback (most recent call last):
 TypeError: 'NoneType' object is not subscriptable
 ```
 Explanation:
+
 This happens when the docker image hasn't been downloaded yet.
 
 ```shell
