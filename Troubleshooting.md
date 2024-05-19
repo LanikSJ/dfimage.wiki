@@ -50,6 +50,7 @@ Traceback (most recent call last):
 TypeError: argument of type 'NoneType' is not iterable
 ```
 Explanation:
+
 The image tag isn't being passed run `dfimage` with `container:tag` parameter.
 ```shell
 docker pull factoriotools/factorio
