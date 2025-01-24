@@ -44,3 +44,15 @@ Traceback (most recent call last):
                                              ~~~~~~~~~~~~~^^^
 TypeError: 'NoneType' object is not subscriptable
 ```
+
+# Python Usage Instructions
+If you want to use python virtual environment:
+```bash
+python3 -m venv-dfimage
+source venv-dfimage/bin/activate
+dfimage alpine:latest
+```
+Or even easier with `pipx`
+```bash
+pipx install dfimage
+```
