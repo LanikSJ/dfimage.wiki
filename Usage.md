@@ -1,4 +1,6 @@
-# Docker Usage Instructions
+# Usage Instructions
+
+## Docker Usage Instructions
 
 The Python script is itself packaged as a Docker image so it can easily be executed with the Docker _run_
 command:
@@ -16,17 +18,17 @@ Note that the script only works against images that exist in your local image re
 when you type `docker images`). If you want to generate a Dockerfile for an image that doesn't exist in your
 local repo you'll first need to `docker pull` it.
 
-# Podman Usage Instructions
+## Podman Usage Instructions
 
 ✅ This works with podman version 4.3.1 on Ubuntu 23.10 x86_64:
 
-```shell
-sudo podman run -v /run/podman/podman.sock:/var/run/docker.sock ghcr.io/laniksj/dfimage docker.io/library/ruby:latest
+```bash
+    sudo podman run -v /run/podman/podman.sock:/var/run/docker.sock ghcr.io/laniksj/dfimage docker.io/library/ruby:latest
 ```
 
 ❎ Running as unprivileged user didn't work:
 
-```shell
+```bash
 podman run -v /run/user/$(id -ur)/podman/podman.sock:/var/run/docker.sock ghcr.io/laniksj/dfimage docker.io/library/ruby:latest
 ```
 
@@ -45,14 +47,18 @@ Traceback (most recent call last):
 TypeError: 'NoneType' object is not subscriptable
 ```
 
-# Python Usage Instructions
+## Python Usage Instructions
+
 If you want to use python virtual environment:
+
 ```bash
 python3 -m venv-dfimage
 source venv-dfimage/bin/activate
 dfimage alpine:latest
 ```
+
 Or even easier with `pipx`
+
 ```bash
 pipx install dfimage
 ```

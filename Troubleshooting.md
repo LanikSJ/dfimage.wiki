@@ -1,4 +1,5 @@
 # Troubleshooting Common Issues
+
 These are some of the more common issues encountered.  As new ones come up they'll be added here.
 
 ## TypeError: 'NoneType' object is not subscriptable
@@ -6,7 +7,9 @@ These are some of the more common issues encountered.  As new ones come up they'
 ```shell
 docker run -v /var/run/docker.sock:/var/run/docker.sock laniksj/dfimage:latest container:tag
 ```
+
 Error:
+
 ```python
 Traceback (most recent call last):
   File "/app/entrypoint.py", line 126, in <module>
@@ -19,6 +22,7 @@ Traceback (most recent call last):
                                              ~~~~~~~~~~~~~^^^
 TypeError: 'NoneType' object is not subscriptable
 ```
+
 Explanation:
 
 This happens when the docker image hasn't been downloaded yet.
@@ -26,6 +30,7 @@ This happens when the docker image hasn't been downloaded yet.
 ```shell
 docker pull container:tag
 ```
+
 Then run `dfimage`
 
 ## TypeError: argument of type 'NoneType' is not iterable
@@ -34,12 +39,16 @@ Then run `dfimage`
 docker pull factoriotools/factorio
 dfimage factoriotools/factorio
 ```
-or 
+
+or
+
 ```shell
 docker pull ghcr.io/laniksj/dfimage
 dfimage ghcr.io/laniksj/dfimage
 ```
+
 Error:
+
 ```python
 Traceback (most recent call last):
   File "/root/entrypoint.py", line 57, in
@@ -50,14 +59,18 @@ Traceback (most recent call last):
     if repo_tag in i['RepoTags']:
 TypeError: argument of type 'NoneType' is not iterable
 ```
+
 Explanation:
 
 The image tag isn't being passed run `dfimage` with `container:tag` parameter.
+
 ```shell
 docker pull factoriotools/factorio
 dfimage factoriotools/factorio:latest
 ```
-or 
+
+or
+
 ```shell
 docker pull ghcr.io/laniksj/dfimage
 dfimage ghcr.io/laniksj/dfimage:latest
